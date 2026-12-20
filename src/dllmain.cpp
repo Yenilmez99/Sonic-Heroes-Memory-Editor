@@ -1,8 +1,11 @@
+#include <cstring>
 #include <windows.h>
 #include <tlhelp32.h>
 #include <filesystem>
 #include <string>
 #include <winuser.h>
+
+#include "inject_settings_functions.h"
 
 bool IsProcessRunning(const std::wstring& processName) {
     bool exists = false;
@@ -42,6 +45,14 @@ DWORD WINAPI LaunchEditor(LPVOID lpParam) {
     // change it and find exes path
     std::filesystem::path dllPath(dllPathStr);
     std::filesystem::path exePath = dllPath.parent_path() / "Sonic Heroes Memory Editor.exe";
+
+    // inject saved settings
+    bool inject_settings = false;
+    if (inject_settings) {
+        saved_settings all_settings;
+        if (all_settings.disable_gui) disable_gui();
+
+    }
 
     STARTUPINFOA si = { sizeof(STARTUPINFOA) };
     PROCESS_INFORMATION pi;

@@ -32,4 +32,9 @@ namespace shmemeditor {
         const std::vector<ptrdiff_t> ActiveRole = {0x18,0x148};
     }
 
+    constexpr int EmptyArea =           0x00900000; // Empty Area
+    constexpr int EmptyAreaSTGO =       EmptyArea + 0x8; // Empty for Stage Overwrite
+    constexpr int EmptyAreaTMO =        EmptyArea + 0xC; // Empty for Team Overwrite
+    constexpr int EmptyAreaDisableGui = EmptyArea + 0x30; // Empty Area for Disable Gui new function
+
 }

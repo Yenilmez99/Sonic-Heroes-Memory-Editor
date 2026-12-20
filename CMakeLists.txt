@@ -102,6 +102,7 @@ target_link_libraries(MemoryEditorExecutable PRIVATE
 if(WIN32)
     add_library(BridgeDLL SHARED src/dllmain.cpp)
     set_target_properties(BridgeDLL PROPERTIES OUTPUT_NAME "memeditoropener")
+    target_include_directories(BridgeDLL PRIVATE ${CMAKE_SOURCE_DIR}/include)
 
     set_target_properties(MemoryEditorExecutable PROPERTIES
         WIN32_EXECUTABLE TRUE

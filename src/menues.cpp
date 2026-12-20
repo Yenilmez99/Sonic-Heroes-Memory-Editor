@@ -13,30 +13,17 @@
 namespace memadr = shmemeditor::addresses;
 namespace memofs = shmemeditor::offsets;
 
-constexpr int EmptyArea =           0x00900000; // Empty Area
-constexpr int EmptyAreaSTGO =       EmptyArea + 0x8; // Empty for Stage Overwrite
-constexpr int EmptyAreaTMO =        EmptyArea + 0xC; // Empty for Team Overwrite
-constexpr int EmptyAreaDisableGui = EmptyArea + 0x30; // Empty Area for Disable Gui new function
-
 shmemeditor::Menues::Menues()
 {
-    init();
-}
-shmemeditor::Menues::~Menues()
-{
-    terminate();
-}
-void shmemeditor::Menues::init()
-{
-    terminate();
+    if (editor) delete editor;
+    editor = nullptr;
     editor = new yen::memprocess::Process(yen::memprocess::get_pid(L"Tsonic_win.exe"));
 }
-void shmemeditor::Menues::terminate()
+shmemeditor::Menues::~Menues()
 {
     if (editor) delete editor;
     editor = nullptr;
 }
-
 void shmemeditor::Menues::Extras()
 {
     ImGui::Begin("Extras");

@@ -33,9 +33,6 @@ namespace shmemeditor {
         Menues();
         ~Menues();
 
-        void init();
-        void terminate();
-
         void render()
         {
             if (!editor->is_alive()) {
